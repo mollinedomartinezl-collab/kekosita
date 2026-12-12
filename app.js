@@ -1,7 +1,7 @@
 /* =====================================================================
    KEKOSITA · FUNCIONAMIENTO DE LA TIENDA
-   Productos, ofertas, colecciones, carrito, formulario y animaciones.
-   Los productos y precios están más abajo, en "DATOS DE DEMOSTRACIÓN".
+   Ofertas, navidad, colecciones, tienda, carrito, cotización y animaciones.
+   Los productos, precios y fotos NO se cambian aquí: están en productos.js
    ===================================================================== */
 const WA=String((window.KEKOSITA_CONFIG&&window.KEKOSITA_CONFIG.whatsapp)||'59167321548').replace(/\D/g,'');
 const $=s=>document.querySelector(s);
@@ -23,44 +23,29 @@ const ART={
 };
 const art=(type,t)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${ART[type](t)}</svg>`;
 
-/* ============ DATOS DE DEMOSTRACIÓN ============ */
-const DEALS=[
- {id:'d1',n:'Jarrón Capas',type:'vase',t:['pnk'],bg:'yel',old:120,pct:30},
- {id:'d2',n:'Gatito Zen',type:'cat',t:['org'],bg:'nvy',old:95,pct:25},
- {id:'d3',n:'Organizador Trío',type:'organizer',t:['pur','yel'],bg:'crm',old:78,pct:35},
- {id:'d4',n:'Maceta Suculenta',type:'planter',t:['yel','nvy'],bg:'pur',old:64,pct:20},
- {id:'d5',n:'Portavela Arco',type:'candle',t:['nvy','pnk'],bg:'yel',old:58,pct:40},
- {id:'d6',n:'Llavero Corazón',type:'keychain',t:['pnk'],bg:'nvy',old:25,pct:30},
- {id:'d7',n:'Lámpara Domo',type:'lamp',t:['org','nvy'],bg:'crm',old:150,pct:15,extra:1},
- {id:'d8',n:'Soporte Celular Ola',type:'phone',t:['pnk','yel'],bg:'pur',old:45,pct:25,extra:1},
- {id:'d9',n:'Bandeja Trinket',type:'tray',t:['pur','org'],bg:'yel',old:52,pct:30,extra:1}
-].map(d=>({...d,price:Math.round(d.old*(1-d.pct/100))}));
-const PRODS=[
- {id:'p1',n:'Jarrón Nube',cat:'Decoración',type:'vase',t:['pur'],bg:2,price:140,flag:'Novedad'},
- {id:'p2',n:'Figura Gatito Luna',cat:'Figuras',type:'cat',t:['pnk'],bg:3,price:110,flag:'Favorito'},
- {id:'p3',n:'Organizador de Escritorio',cat:'Organizadores',type:'organizer',t:['nvy','org'],bg:1,price:98},
- {id:'p4',n:'Maceta Ondas',cat:'Hogar',type:'planter',t:['org','pur'],bg:4,price:72,flag:'Novedad'},
- {id:'p5',n:'Lámpara Capas',cat:'Hogar',type:'lamp',t:['yel','nvy'],bg:1,price:165,flag:'Favorito'},
- {id:'p6',n:'Portavela Dúo',cat:'Decoración',type:'candle',t:['nvy','pnk'],bg:3,price:68},
- {id:'p7',n:'Llavero de Evento',cat:'Recuerdos',type:'keychain',t:['org'],bg:4,price:30,flag:'Novedad'},
- {id:'p8',n:'Placa con tu Nombre',cat:'Personalizables',type:'plaque',t:['yel','nvy'],bg:2,price:85,flag:'Favorito'}
-];
-const COLS=[
- {n:'Decoración',d:'Piezas para darle carácter a cualquier rincón.',type:'vase',t:['yel'],bg:'#f8c7cd',fg:'#1e2b2a'},
- {n:'Figuras',d:'Pequeños personajes con mucha personalidad.',type:'cat',t:['pnk'],bg:'#c9bcf7',fg:'#1e2b2a'},
- {n:'Organizadores',d:'Orden con estilo para tu escritorio y tu hogar.',type:'organizer',t:['nvy','yel'],bg:'#e3f56b',fg:'#1e2b2a'},
- {n:'Hogar',d:'Lámparas, macetas y detalles que se quedan.',type:'lamp',t:['org','crm'],bg:'#fbe0e6',fg:'#1e2b2a'},
- {n:'Recuerdos',d:'Llaveros y regalos para guardar un momento.',type:'keychain',t:['org'],bg:'#5050e6',fg:'#ffffff'},
- {n:'Personalizables',d:'Tu nombre, tu fecha, tus colores.',type:'plaque',t:['yel','nvy'],bg:'#ff8a4c',fg:'#1e2b2a'}
-];
-const EVENTS=[
- {n:'Bodas',d:'Detalles para decir gracias',type:'keychain',t:['pnk'],ev:'Boda'},
- {n:'Cumpleaños',d:'Toppers, llaveros y más',type:'candle',t:['nvy','org'],ev:'Cumpleaños'},
- {n:'Bautizos',d:'Recuerdos delicados',type:'plaque',t:['yel','nvy'],ev:'Bautizo'},
- {n:'Baby showers',d:'Figuras para celebrar',type:'cat',t:['pur'],ev:'Baby shower'},
- {n:'Eventos especiales',d:'Piezas a tu medida',type:'tray',t:['org','pur'],ev:'Evento especial'}
-];
-const ITEMS={};[...DEALS,...PRODS].forEach(i=>ITEMS[i.id]={name:i.n,price:i.price,type:i.type,t:i.t});
+/* ============ DATOS (vienen de productos.js) ============ */
+const CFG=window.KEKOSITA_CONFIG||{};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const THEMES=['yel','nvy','crm','pur'];
+const DEALS=(window.KK_OFERTAS||[]).map((d,i)=>({id:d.id,n:d.nombre,foto:d.foto,bg:THEMES[i%4],old:d.precioAntes,pct:d.descuento,extra:i>=6,price:Math.round(d.precioAntes*(1-d.descuento/100))}));
+const XMAS=(window.KK_NAVIDAD||[]).map(x=>({id:x.id,n:x.nombre,d:x.descripcion,foto:x.foto,price:x.precio}));
+const PRODS=(window.KK_PRODUCTOS||[]).map(p=>({id:p.id,n:p.nombre,cat:p.categoria,foto:p.foto,price:p.precio,flag:p.etiqueta}));
+const COLS=(window.KK_COLECCIONES||[]).map(c=>({n:c.nombre,d:c.descripcion,foto:c.foto,bg:c.fondo,fg:c.texto}));
+const EVENTS=(window.KK_RECUERDOS||[]).map(e=>({n:e.nombre,d:e.descripcion,foto:e.foto,ev:e.ocasion}));
+const ITEMS={};[...DEALS,...XMAS,...PRODS].forEach(i=>ITEMS[i.id]={name:i.n,price:i.price,foto:i.foto});
+
+/* ============ FOTOS REALES ============
+   Busca fotos/fotoN.jpg; si no existe prueba .jpeg, .png, .webp...
+   Si no hay ninguna, se ve el recuadro "FOTO N". */
+const FOTO_EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+const foto=(n,label)=>`<span class="foto-box"><span class="foto-ph"><b>FOTO ${esc(n)}</b><small>${esc(label)}</small></span><img class="foto" src="fotos/foto${esc(n)}.jpg" data-n="${esc(n)}" data-i="0" alt="${esc(label)}" loading="lazy" decoding="async"></span>`;
+document.addEventListener('error',e=>{
+  const img=e.target;if(!img.classList||!img.classList.contains('foto'))return;
+  const i=+img.dataset.i+1;
+  if(i<FOTO_EXT.length){img.dataset.i=i;img.src=`fotos/foto${img.dataset.n}.${FOTO_EXT[i]}`}
+  else img.classList.add('falta');
+},true);
+document.addEventListener('load',e=>{const img=e.target;if(img.classList&&img.classList.contains('foto'))img.classList.add('ok')},true);
 const Bs=n=>'Bs '+n.toLocaleString('es-BO');
 
 /* ============ RENDER ============ */
@@ -74,17 +59,34 @@ stars($('#stars2'),[['2%','5%',80,'#5050e6'],['92%','8%',60,'#d21cbd',24],['90%'
 $('#deals').innerHTML=DEALS.map((d,i)=>`
  <article class="deal t-${d.bg} reveal ${d.extra?'extra':''}">
   <div class="deal-top"><span class="tape">${i%2?'0 calorías':'Antojito de la semana'}</span><span class="burst">-${d.pct}%</span></div>
-  <div class="deal-art stk">${art(d.type,d.t)}<div class="stamp"><div><b>0</b>calorías</div></div></div>
-  <div class="deal-info"><h3>${d.n}</h3>
+  <div class="deal-art">${foto(d.foto,d.n)}<div class="stamp"><div><b>0</b>calorías</div></div></div>
+  <div class="deal-info"><h3>${esc(d.n)}</h3>
    <div class="facts"><span>0 kcal</span><span>Estilo 100%</span></div>
    <div class="prices"><s>${Bs(d.old)}</s><b>${Bs(d.price)}</b></div>
    <button class="add" data-id="${d.id}">Añadir al carrito</button></div>
  </article>`).join('');
 
+/* ============ SECCIÓN NAVIDEÑA ============ */
+if(CFG.mostrarNavidad===false||!XMAS.length){const s=$('#navidad');if(s)s.remove();const l=document.querySelector('a[href="#navidad"]');if(l)l.remove()}
+else{
+  $('#xmasGrid').innerHTML=XMAS.map(x=>`
+  <article class="xcard reveal">
+   <span class="xbow" aria-hidden="true"></span>
+   <div class="ximg">${foto(x.foto,x.n)}<span class="xtag">Edición navideña</span></div>
+   <div class="xinfo"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+    <div class="xbottom"><span class="xprice">${Bs(x.price)}</span><button class="add xadd" data-id="${esc(x.id)}">Añadir al carrito</button></div></div>
+  </article>`).join('');
+  const snow=$('#snow');
+  if(snow&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    snow.innerHTML=Array.from({length:26},()=>{const s=(Math.random()*10+6).toFixed(0),l=(Math.random()*100).toFixed(1),d=(Math.random()*10+9).toFixed(1),dl=(-Math.random()*18).toFixed(1),o=(Math.random()*.5+.4).toFixed(2);
+      return `<i style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${dl}s;opacity:${o}"></i>`}).join('');
+  }
+}
+
 $('#cols').innerHTML=COLS.map((c,i)=>`
  <div class="colcard reveal" style="--bg:${c.bg};--fg:${c.fg}" data-cat="${c.n}">
-  <div class="top"><span class="num">0${i+1}</span><h3>${c.n}</h3><p>${c.d}</p></div>
-  <div class="col-art stk">${art(c.type,c.t)}</div>
+  <div class="top"><span class="num">0${i+1}</span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></div>
+  <div class="col-art">${foto(c.foto,c.n)}</div>
   <span class="go">Ver colección →</span>
  </div>`).join('');
 
@@ -95,8 +97,8 @@ function renderGrid(){
   const list=PRODS.filter(p=>activeCat==='Todo'||p.cat===activeCat);
   $('#grid').innerHTML=list.length?list.map(p=>`
   <article class="prod reveal in">
-   <div class="pimg b${p.bg}">${p.flag?`<span class="flag ${p.flag==='Favorito'?'fav':''}">${p.flag}</span>`:''}${art(p.type,p.t)}<span class="pspec">PLA · 0.2 mm</span><span class="refl">imagen de referencia</span></div>
-   <div class="pinfo"><h3>${p.n}</h3><small>${p.cat}</small><span class="price">${Bs(p.price)}</span></div>
+   <div class="pimg">${p.flag?`<span class="flag ${p.flag==='Favorito'?'fav':''}">${esc(p.flag)}</span>`:''}${foto(p.foto,p.n)}</div>
+   <div class="pinfo"><h3>${esc(p.n)}</h3><small>${esc(p.cat)}</small><span class="price">${Bs(p.price)}</span></div>
    <button class="padd" data-id="${p.id}">Añadir al carrito</button>
   </article>`).join(''):'<p style="grid-column:1/-1;color:var(--muted);font:400 1.6rem var(--display)">Pronto habrá más piezas en esta colección.</p>';
 }
@@ -105,8 +107,8 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('.fchip');if
 $('#cols').addEventListener('click',e=>{const c=e.target.closest('.colcard');if(!c)return;activeCat=c.dataset.cat;document.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('on',x.dataset.c===activeCat));renderGrid();$('#tienda').scrollIntoView({behavior:'smooth'})});
 
 $('#arches').innerHTML=EVENTS.map(e=>`
- <div class="arch reveal" data-ev="${e.ev}"><div class="art">${art(e.type,e.t)}</div><h3>${e.n}</h3><p>${e.d}</p><a href="#personaliza">Cotizar →</a></div>`).join('');
-$('#arches').addEventListener('click',e=>{const a=e.target.closest('.arch');if(!a)return;$('#pevt').value=a.dataset.ev;updatePrev();$('#personaliza').scrollIntoView({behavior:'smooth'})});
+ <div class="arch reveal" data-ev="${esc(e.ev)}"><div class="art">${foto(e.foto,e.n)}</div><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p><a href="#personaliza">Cotizar →</a></div>`).join('');
+$('#arches').addEventListener('click',e=>{const a=e.target.closest('.arch');if(!a)return;$('#pevt').value=a.dataset.ev;$('#personaliza').scrollIntoView({behavior:'smooth'})});
 
 $('#allDeals').addEventListener('click',function(){const d=$('#deals');d.classList.toggle('all');this.firstChild.textContent=d.classList.contains('all')?'Mostrar menos ':'Ver todas las ofertas ';
   d.querySelectorAll('.extra').forEach(x=>x.classList.add('in'))});
@@ -118,7 +120,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 function renderCart(){
   const ids=Object.keys(cart).filter(id=>ITEMS[id]);let tot=0,cnt=0;
   $('#dl').innerHTML=ids.length?ids.map(id=>{const it=ITEMS[id],q=cart[id];tot+=it.price*q;cnt+=q;
-   return `<div class="ci"><div class="th">${art(it.type,it.t)}</div><div><h4>${it.name}</h4><div class="qty"><button data-a="-" data-id="${id}">−</button><span>${q}</span><button data-a="+" data-id="${id}">+</button></div></div><div><div class="pr">${Bs(it.price*q)}</div><button class="rm" data-a="x" data-id="${id}">Quitar</button></div></div>`}).join(''):'<div class="empty">Tu carrito está vacío.<br>Todavía.</div>';
+   return `<div class="ci"><div class="th">${foto(it.foto,it.name)}</div><div><h4>${esc(it.name)}</h4><div class="qty"><button data-a="-" data-id="${id}">−</button><span>${q}</span><button data-a="+" data-id="${id}">+</button></div></div><div><div class="pr">${Bs(it.price*q)}</div><button class="rm" data-a="x" data-id="${id}">Quitar</button></div></div>`}).join(''):'<div class="empty">Tu carrito está vacío.<br>Todavía.</div>';
   $('#total').textContent=Bs(tot);$('#count').textContent=cnt;save();
 }
 function openCart(o){$('#drawer').classList.toggle('on',o);$('#ov').classList.toggle('on',o)}
@@ -132,7 +134,7 @@ $('#openCart').onclick=()=>openCart(true);$('#closeCart').onclick=$('#ov').oncli
 $('#checkout').onclick=()=>{
   const ids=Object.keys(cart).filter(id=>ITEMS[id]);if(!ids.length){toast('Añade algo antojable primero');return}
   let tot=0;const lines=ids.map(id=>{tot+=ITEMS[id].price*cart[id];return `• ${cart[id]} x ${ITEMS[id].name} — ${Bs(ITEMS[id].price*cart[id])}`});
-  const msg=`Hola KEKOSITA, quiero hacer este pedido (demo):\n${lines.join('\n')}\nTotal: ${Bs(tot)}`;
+  const msg=`Hola KEKOSITA, quiero hacer este pedido:\n${lines.join('\n')}\nTotal: ${Bs(tot)}`;
   window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(msg),'_blank');
 };
 renderCart();
@@ -141,16 +143,37 @@ renderCart();
 $('#burger').onclick=()=>$('#links').classList.toggle('open');
 $('#links').addEventListener('click',e=>{if(e.target.tagName==='A')$('#links').classList.remove('open')});
 
-/* ============ PERSONALIZA ============ */
-const SW=[{n:'Verde lima',hi:'#f6ffc4',base:'#e3f56b',lo:'#9fb81a',tx:'#22383a'},{n:'Rosa',hi:'#fde4e8',base:'#f8c7cd',lo:'#d9737f',tx:'#1e2b2a'},{n:'Azul lavanda',hi:'#b3b3ff',base:'#5050e6',lo:'#2a2aa8',tx:'#fde4f0'},{n:'Verde salvia',hi:'#b8f5d6',base:'#2fd08a',lo:'#078a55',tx:'#1e2b2a'},{n:'Grafito',hi:'#8f9ea3',base:'#4c5b60',lo:'#243034',tx:'#fffdf7'},{n:'Crema',hi:'#ffffff',base:'#f6ecdc',lo:'#c3ae8c',tx:'#1e2b2a'}];
-let sw=0;
-$('#sw').innerHTML=SW.map((s,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" title="${s.n}" style="background:linear-gradient(150deg,${s.hi},${s.base} 60%,${s.lo})"></button>`).join('');
-function updatePrev(){const s=SW[sw],p=$('#plq');p.style.setProperty('--hi',s.hi);p.style.setProperty('--base',s.base);p.style.setProperty('--lo',s.lo);p.style.setProperty('--tx',s.tx);$('#ptext').textContent=$('#pname').value||'Tu nombre'}
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sw=+b.dataset.i;document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b));updatePrev()});
-$('#pname').addEventListener('input',updatePrev);updatePrev();
+/* ============ PERSONALIZA / COTIZACIÓN ============ */
+const SW=[{n:'Verde lima',c:'#e3f56b'},{n:'Rosa',c:'#f8c7cd'},{n:'Azul lavanda',c:'#5050e6'},{n:'Verde',c:'#2fd08a'},{n:'Naranja',c:'#ff8a4c'},{n:'Lavanda',c:'#c9bcf7'},{n:'Negro',c:'#1e2b2a'},{n:'Blanco',c:'#ffffff'},{n:'No sé / me ayudan a elegir',c:'conic-gradient(#e3f56b,#f8c7cd,#5050e6,#2fd08a,#ff8a4c,#e3f56b)'}];
+let sw=-1;
+$('#sw').innerHTML=SW.map((s,i)=>`<button type="button" data-i="${i}" title="${s.n}" aria-label="${s.n}" style="background:${s.c}"></button>`).join('');
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sw=+b.dataset.i;document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b));$('#swName').textContent=SW[sw].n});
 $('#pform').addEventListener('submit',e=>{e.preventDefault();
-  const msg=`Hola KEKOSITA, quiero personalizar un producto (demo):\nObjeto: ${$('#pobj').value}\nTexto: ${$('#pname').value}\nOcasión: ${$('#pevt').value}\nCantidad: ${$('#pqty').value}\nColor: ${SW[sw].n}\nDetalles: ${$('#pmsg').value||'—'}`;
-  window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(msg),'_blank');toast('Solicitud lista para enviar por WhatsApp');});
+  const name=$('#pcliente').value.trim();
+  if(!name){toast('Escribe tu nombre para la cotización');$('#pcliente').focus();return}
+  const q=Math.max(1,parseInt($('#pqty').value,10)||1);
+  const lines=['Hola KEKOSITA, quiero cotizar un producto personalizado:','',
+    `Nombre: ${name}`,`Producto: ${$('#pobj').value}`,`Ocasión: ${$('#pevt').value}`,`Cantidad: ${q}`];
+  if($('#pname').value.trim())lines.push(`Texto o nombre en la pieza: ${$('#pname').value.trim()}`);
+  lines.push(`Color: ${sw>=0?SW[sw].n:'A definir'}`);
+  if($('#pfecha').value)lines.push(`Fecha en que lo necesito: ${$('#pfecha').value.split('-').reverse().join('/')}`);
+  lines.push(`Detalles: ${$('#pmsg').value.trim()||'—'}`);
+  window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(lines.join('\n')),'_blank');
+  toast('Cotización lista: envía el mensaje en WhatsApp');});
+
+/* ============ FOOTER: CONTACTO Y REDES (desde config.js) ============ */
+(function(){
+  const waTxt=esc(CFG.whatsappVisible||('+'+WA));
+  const c=[`<li><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp: ${waTxt}</a></li>`];
+  if(CFG.email)c.push(`<li><a href="mailto:${esc(CFG.email)}">${esc(CFG.email)}</a></li>`);
+  if(CFG.horario)c.push(`<li>Atención: ${esc(CFG.horario)}</li>`);
+  c.push(`<li><a href="#personaliza">Pedidos personalizados</a></li>`);
+  $('#fContact').innerHTML=c.join('');
+  const r=[['Instagram',CFG.instagram],['TikTok',CFG.tiktok],['Facebook',CFG.facebook]].filter(x=>/^https?:\/\//.test(x[1]||''));
+  r.push(['WhatsApp',`https://wa.me/${WA}`]);
+  $('#fSocial').innerHTML=r.map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('');
+  $('#fYear').textContent=new Date().getFullYear();
+})();
 
 /* ============ REVEAL ============ */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
