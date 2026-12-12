@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#c9bcf7">
 <title>KEKOSITA — No necesitas otra, pero quieres otra.</title>
-<meta name="description" content="KEKOSITA: objetos decorativos, figuras, organizadores y recuerdos personalizados, fabricados capa por capa. Propuesta visual de marca (demo).">
+<meta name="description" content="KEKOSITA: objetos decorativos, figuras, organizadores y recuerdos personalizados, fabricados capa por capa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat+Brush&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,6 +35,7 @@
     <nav class="links" id="links">
       <a href="#inicio">Inicio</a>
       <a href="#bajo-en-calorias">Bajo en calorías</a>
+      <a href="#navidad">Navidad</a>
       <a href="#colecciones">Colecciones</a>
       <a href="#tienda">Tienda</a>
       <a href="#recuerdos">Recuerdos</a>
@@ -94,7 +95,6 @@
         <h2>Bajo en<br>calorías</h2>
         <p class="slg">“Objetos que no engordan, <b>pero sí decoran a bajo precio.</b>”</p>
         <div class="meter"><span>Nivel de antojo</span><div><i></i></div><span>97%</span></div>
-        <span class="demo-note">Precios y descuentos de ejemplo · demostración</span>
       </div>
       <div class="nutri reveal">
         <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
@@ -119,6 +119,22 @@
 </section>
 <div class="ribbon rib2" id="rib2" aria-hidden="true"></div>
 
+<!-- SECCIÓN NAVIDEÑA (temporada) · se oculta con mostrarNavidad:false en config.js -->
+<section class="xmas" id="navidad">
+  <div class="xlights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="xhead reveal">
+      <span class="xpill">&#9733; Temporada navideña &#9733;</span>
+      <h2 class="xtitle">Sección navideña</h2>
+      <p class="xhand">¡Que tu árbol también tenga antojo!</p>
+      <p class="xsub">Adornos para tu árbol, tu mesa y tu puerta. Impresos capa por capa y personalizables con nombres.</p>
+    </div>
+    <div class="xgrid" id="xmasGrid"></div>
+    <div class="xcta"><a href="#personaliza" class="btn xbtn">Quiero un adorno personalizado</a></div>
+  </div>
+</section>
+
 <!-- COLECCIONES -->
 <section class="pad" id="colecciones" style="padding-top:5rem">
   <div class="wrap">
@@ -135,7 +151,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="pill-tag">destacados</span><h2 class="title">Los que <em>todos</em> quieren.</h2></div>
-      <p>Productos de demostración. Las imágenes son ilustraciones de referencia, no fotografías reales de nuestros productos.</p>
+      <p>Elige tu favorito y añádelo al carrito. El pago y la entrega se coordinan por WhatsApp.</p>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -157,28 +173,34 @@
 <!-- PERSONALIZA -->
 <section class="pad pers" id="personaliza" style="margin-top:14px">
   <div class="wrap pgrid">
-    <div class="reveal">
+    <div class="pintro reveal">
       <span class="pill-tag y">personaliza tu producto</span>
       <h2 class="title">Cuéntanos tu idea,<br><em>nosotras la imprimimos.</em></h2>
-      <p class="lead">Nombres, fechas, colores, formas. Diseña tu pieza, mira la vista previa y envíanos tu solicitud por WhatsApp.</p>
-      <form id="pform">
-        <div class="two">
-          <div class="fld"><label for="pname">Nombre o texto</label><input id="pname" maxlength="22" value="Ana & Leo" autocomplete="off"></div>
-          <div class="fld"><label for="pobj">Objeto</label><select id="pobj"><option>Placa decorativa</option><option>Llavero</option><option>Figura</option><option>Organizador</option><option>Topper o recuerdo de evento</option><option>Otro</option></select></div>
-        </div>
-        <div class="two">
-          <div class="fld"><label for="pevt">Ocasión</label><select id="pevt"><option>Sin ocasión especial</option><option>Boda</option><option>Cumpleaños</option><option>Bautizo</option><option>Baby shower</option><option>Evento especial</option></select></div>
-          <div class="fld"><label for="pqty">Cantidad</label><input id="pqty" type="number" min="1" value="1"></div>
-        </div>
-        <div class="fld"><label>Color de filamento</label><div class="sw" id="sw"></div></div>
-        <div class="fld"><label for="pmsg">Detalles</label><textarea id="pmsg" rows="3" placeholder="Fecha, tamaño aproximado, referencias…"></textarea></div>
-        <button class="btn yel" type="submit" style="justify-self:start">Solicitar por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </form>
+      <p class="lead">Nombres, fechas, colores, formas. Llena el formulario y te enviamos tu cotización por WhatsApp.</p>
+      <ol class="psteps">
+        <li><b>1</b>Llenas tus datos</li>
+        <li><b>2</b>Te cotizamos por WhatsApp</li>
+        <li><b>3</b>Imprimimos tu pieza</li>
+      </ol>
     </div>
-    <div class="preview reveal">
-      <div class="plq" id="plq"><span id="ptext">Ana &amp; Leo</span></div>
-      <div class="pnote">Vista previa ilustrativa · PLA 0.2 mm</div>
-    </div>
+    <form id="pform" class="reveal" novalidate>
+      <div class="two">
+        <div class="fld"><label for="pcliente">Tu nombre</label><input id="pcliente" maxlength="60" autocomplete="name" placeholder="¿Cómo te llamas?" required></div>
+        <div class="fld"><label for="pobj">Producto</label><select id="pobj"><option>Placa decorativa</option><option>Llavero</option><option>Figura</option><option>Organizador</option><option>Adorno navideño</option><option>Topper o recuerdo de evento</option><option>Otro</option></select></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="pevt">Ocasión</label><select id="pevt"><option>Sin ocasión especial</option><option>Navidad</option><option>Boda</option><option>Cumpleaños</option><option>Bautizo</option><option>Baby shower</option><option>Evento especial</option></select></div>
+        <div class="fld"><label for="pqty">Cantidad</label><input id="pqty" type="number" inputmode="numeric" min="1" value="1"></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="pname">Texto o nombre en la pieza</label><input id="pname" maxlength="40" autocomplete="off" placeholder="Opcional"></div>
+        <div class="fld"><label for="pfecha">¿Para cuándo lo necesitas?</label><input id="pfecha" type="date"></div>
+      </div>
+      <div class="fld"><label>Color <span class="swname" id="swName">elige uno</span></label><div class="sw" id="sw"></div></div>
+      <div class="fld"><label for="pmsg">Detalles</label><textarea id="pmsg" rows="3" placeholder="Tamaño aproximado, tu idea, referencias…"></textarea></div>
+      <button class="btn yel" type="submit">Pedir cotización por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <small class="pnote2">¿Tienes una foto de referencia? Envíala en el mismo chat de WhatsApp.</small>
+    </form>
   </div>
 </section>
 
@@ -186,11 +208,11 @@
   <div class="wrap">
     <div class="fgrid">
       <div><div class="brand">KEKOSITA</div><p style="margin-top:.8rem;max-width:300px">No necesitas otra, pero quieres otra. Objetos decorativos y creativos, fabricados capa por capa.</p></div>
-      <div><h5>Tienda</h5><ul><li><a href="#bajo-en-calorias">Bajo en calorías</a></li><li><a href="#colecciones">Colecciones</a></li><li><a href="#tienda">Destacados</a></li><li><a href="#recuerdos">Recuerdos</a></li></ul></div>
-      <div><h5>Contacto</h5><ul><li><a href="https://wa.me/59167321548" target="_blank" rel="noopener">WhatsApp: +591 67321548</a></li><li>hola@tudominio.com</li><li>Atención: lun–sáb</li><li><a href="#personaliza">Pedidos personalizados</a></li></ul></div>
-      <div><h5>Redes</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li><li><a href="https://wa.me/59167321548" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <div><h5>Tienda</h5><ul><li><a href="#bajo-en-calorias">Bajo en calorías</a></li><li><a href="#navidad">Navidad</a></li><li><a href="#colecciones">Colecciones</a></li><li><a href="#tienda">Destacados</a></li><li><a href="#recuerdos">Recuerdos</a></li></ul></div>
+      <div><h5>Contacto</h5><ul id="fContact"></ul></div>
+      <div><h5>Redes</h5><ul id="fSocial"></ul></div>
     </div>
-    <div class="legal"><span>© KEKOSITA · Propuesta visual de marca (demo)</span><span>Productos, precios y descuentos son ejemplos. Imágenes ilustrativas de referencia, no fotografías reales.</span></div>
+    <div class="legal"><span>© <span id="fYear">2026</span> KEKOSITA · Todos los derechos reservados.</span><span>Impreso capa por capa en Bolivia.</span></div>
   </div>
 </footer>
 
@@ -202,11 +224,12 @@
 <aside class="drawer" id="drawer" aria-label="Carrito">
   <div class="dh"><h3>Tu carrito</h3><button id="closeCart" aria-label="Cerrar" style="font-size:1.8rem">×</button></div>
   <div class="dl" id="dl"></div>
-  <div class="df"><div class="tot"><span>Total</span><span id="total">Bs 0</span></div><button class="btn dark" id="checkout">Enviar pedido por WhatsApp</button><small>Carrito de demostración · no se realiza ningún cobro</small></div>
+  <div class="df"><div class="tot"><span>Total</span><span id="total">Bs 0</span></div><button class="btn dark" id="checkout">Enviar pedido por WhatsApp</button><small>Aquí no se cobra nada: confirmas tu pedido y el pago por WhatsApp.</small></div>
 </aside>
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
+<script src="productos.js"></script>
 <script src="sonido.js"></script>
 <script src="app.js"></script>
 </body>
