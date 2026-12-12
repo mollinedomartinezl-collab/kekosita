@@ -482,7 +482,7 @@ footer .brand{color:var(--pink)}
   .tape{font-size:.72rem;padding:.3rem .55rem;white-space:nowrap}
   .burst{width:42px;height:42px;font-size:.74rem;flex:none}
   .deal-top{gap:4px}
-  .deal-art{height:auto;aspect-ratio:1;margin:8px 10px 0}
+  .deal-art{height:auto;margin:8px 10px 0}
   .deal-art .foto-box{box-shadow:0 0 0 3px #fff}
   .stamp{width:46px;height:46px;font-size:.38rem;border-width:2px;right:-6px;bottom:-6px}
   .stamp b{font-size:1rem}
@@ -653,4 +653,20 @@ body.pv-open{overflow:hidden}
   .bec-cta{margin-top:2.4rem}
   .wa{width:50px;height:50px;right:12px;bottom:12px}
   .wa svg{width:24px;height:24px}
+}
+
+
+/* Arreglo iPhone (Safari): el recuadro de foto de las ofertas se salía de la tarjeta.
+   Se usa un cuadrado hecho con padding, que funciona igual en todos los navegadores. */
+@media (max-width:760px){
+  .deal-art{flex:none;width:calc(100% - 16px);height:auto;aspect-ratio:auto;margin:10px 8px 0;position:relative}
+  .deal-art::before{content:"";display:block;padding-top:100%}
+  .deal-art .foto-box{position:absolute;inset:0;width:auto;height:auto}
+  .deal{overflow:hidden;min-width:0}
+  .deals>*{min-width:0}
+  /* mismo arreglo para las fotos de Colecciones */
+  .col-art{flex:none;height:auto;aspect-ratio:auto}
+  .col-art::before{content:"";display:block;padding-top:75%}
+  .col-art .foto-box{position:absolute;inset:0;width:auto;height:auto}
+  .cols>*{min-width:0}
 }
