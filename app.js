@@ -27,9 +27,10 @@ const art=(type,t)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${ART[type](t
 const CFG=window.KEKOSITA_CONFIG||{};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const THEMES=['yel','nvy','crm','pur'];
-const DEALS=(window.KK_OFERTAS||[]).map((d,i)=>({id:d.id,n:d.nombre,foto:d.foto,bg:THEMES[i%4],old:d.precioAntes,pct:d.descuento,extra:i>=6,price:Math.round(d.precioAntes*(1-d.descuento/100))}));
-const XMAS=(window.KK_NAVIDAD||[]).map(x=>({id:x.id,n:x.nombre,d:x.descripcion,foto:x.foto,price:x.precio}));
-const PRODS=(window.KK_PRODUCTOS||[]).map(p=>({id:p.id,n:p.nombre,cat:p.categoria,foto:p.foto,price:p.precio,flag:p.etiqueta}));
+const DEALS=(window.KK_OFERTAS||[]).map((d,i)=>({id:d.id,n:d.nombre,foto:d.foto,bg:THEMES[i%4],old:d.precioAntes,pct:d.descuento,extra:i>=6,price:Math.round(d.precioAntes*(1-d.descuento/100)),d:d.descripcion,det:d.detalles,cat:'Oferta de la semana'}));
+const XMAS=(window.KK_NAVIDAD||[]).map(x=>({id:x.id,n:x.nombre,d:x.descripcion,foto:x.foto,price:x.precio,det:x.detalles,cat:'Navidad'}));
+const PRODS=(window.KK_PRODUCTOS||[]).map(p=>({id:p.id,n:p.nombre,cat:p.categoria,foto:p.foto,price:p.precio,flag:p.etiqueta,d:p.descripcion,det:p.detalles}));
+const ALL={};[...DEALS,...XMAS,...PRODS].forEach(i=>ALL[i.id]=i);
 const COLS=(window.KK_COLECCIONES||[]).map(c=>({n:c.nombre,d:c.descripcion,foto:c.foto,bg:c.fondo,fg:c.texto}));
 const EVENTS=(window.KK_RECUERDOS||[]).map(e=>({n:e.nombre,d:e.descripcion,foto:e.foto,ev:e.ocasion}));
 const ITEMS={};[...DEALS,...XMAS,...PRODS].forEach(i=>ITEMS[i.id]={name:i.n,price:i.price,foto:i.foto});
@@ -38,14 +39,16 @@ const ITEMS={};[...DEALS,...XMAS,...PRODS].forEach(i=>ITEMS[i.id]={name:i.n,pric
    Busca fotos/fotoN.jpg; si no existe prueba .jpeg, .png, .webp...
    Si no hay ninguna, se ve el recuadro "FOTO N". */
 const FOTO_EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+const FOTO_EXT_X=['jpg','jpeg','png','webp','JPG'];  // fotos extra de la galería
 const foto=(n,label)=>`<span class="foto-box"><span class="foto-ph"><b>FOTO ${esc(n)}</b><small>${esc(label)}</small></span><img class="foto" src="fotos/foto${esc(n)}.jpg" data-n="${esc(n)}" data-i="0" alt="${esc(label)}" loading="lazy" decoding="async"></span>`;
 document.addEventListener('error',e=>{
   const img=e.target;if(!img.classList||!img.classList.contains('foto'))return;
+  const list=img.classList.contains('xtra')?FOTO_EXT_X:FOTO_EXT;
   const i=+img.dataset.i+1;
-  if(i<FOTO_EXT.length){img.dataset.i=i;img.src=`fotos/foto${img.dataset.n}.${FOTO_EXT[i]}`}
-  else img.classList.add('falta');
+  if(i<list.length){img.dataset.i=i;img.src=`fotos/foto${img.dataset.n}.${list[i]}`}
+  else{img.classList.add('falta');if(img.classList.contains('xtra'))pvSlideGone(img)}
 },true);
-document.addEventListener('load',e=>{const img=e.target;if(img.classList&&img.classList.contains('foto'))img.classList.add('ok')},true);
+document.addEventListener('load',e=>{const img=e.target;if(!img.classList||!img.classList.contains('foto'))return;img.classList.add('ok');if(img.closest&&img.closest('.pv-slide'))pvThumbs()},true);
 const Bs=n=>'Bs '+n.toLocaleString('es-BO');
 
 /* ============ RENDER ============ */
@@ -57,7 +60,7 @@ stars($('#stars'),[['3%','4%',90,'#f8c7cd'],['88%','26%',56,'#e3f56b',22],['46%'
 stars($('#stars2'),[['2%','5%',80,'#5050e6'],['92%','8%',60,'#d21cbd',24],['90%','72%',100,'#5050e6',38],['4%','80%',54,'#d21cbd',28]]);
 
 $('#deals').innerHTML=DEALS.map((d,i)=>`
- <article class="deal t-${d.bg} reveal ${d.extra?'extra':''}">
+ <article class="deal t-${d.bg} reveal ${d.extra?'extra':''}" data-pid="${esc(d.id)}" tabindex="0" role="link" aria-label="Ver ${esc(d.n)}">
   <div class="deal-top"><span class="tape">${i%2?'0 calorías':'Antojito de la semana'}</span><span class="burst">-${d.pct}%</span></div>
   <div class="deal-art">${foto(d.foto,d.n)}<div class="stamp"><div><b>0</b>calorías</div></div></div>
   <div class="deal-info"><h3>${esc(d.n)}</h3>
@@ -70,7 +73,7 @@ $('#deals').innerHTML=DEALS.map((d,i)=>`
 if(CFG.mostrarNavidad===false||!XMAS.length){const s=$('#navidad');if(s)s.remove();const l=document.querySelector('a[href="#navidad"]');if(l)l.remove()}
 else{
   $('#xmasGrid').innerHTML=XMAS.map(x=>`
-  <article class="xcard reveal">
+  <article class="xcard reveal" data-pid="${esc(x.id)}" tabindex="0" role="link" aria-label="Ver ${esc(x.n)}">
    <span class="xbow" aria-hidden="true"></span>
    <div class="ximg">${foto(x.foto,x.n)}<span class="xtag">Edición navideña</span></div>
    <div class="xinfo"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
@@ -96,7 +99,7 @@ $('#filters').innerHTML=cats.map(c=>`<button class="fchip ${c==='Todo'?'on':''}"
 function renderGrid(){
   const list=PRODS.filter(p=>activeCat==='Todo'||p.cat===activeCat);
   $('#grid').innerHTML=list.length?list.map(p=>`
-  <article class="prod reveal in">
+  <article class="prod reveal in" data-pid="${esc(p.id)}" tabindex="0" role="link" aria-label="Ver ${esc(p.n)}">
    <div class="pimg">${p.flag?`<span class="flag ${p.flag==='Favorito'?'fav':''}">${esc(p.flag)}</span>`:''}${foto(p.foto,p.n)}</div>
    <div class="pinfo"><h3>${esc(p.n)}</h3><small>${esc(p.cat)}</small><span class="price">${Bs(p.price)}</span></div>
    <button class="padd" data-id="${p.id}">Añadir al carrito</button>
@@ -121,7 +124,7 @@ function renderCart(){
   const ids=Object.keys(cart).filter(id=>ITEMS[id]);let tot=0,cnt=0;
   $('#dl').innerHTML=ids.length?ids.map(id=>{const it=ITEMS[id],q=cart[id];tot+=it.price*q;cnt+=q;
    return `<div class="ci"><div class="th">${foto(it.foto,it.name)}</div><div><h4>${esc(it.name)}</h4><div class="qty"><button data-a="-" data-id="${id}">−</button><span>${q}</span><button data-a="+" data-id="${id}">+</button></div></div><div><div class="pr">${Bs(it.price*q)}</div><button class="rm" data-a="x" data-id="${id}">Quitar</button></div></div>`}).join(''):'<div class="empty">Tu carrito está vacío.<br>Todavía.</div>';
-  $('#total').textContent=Bs(tot);$('#count').textContent=cnt;save();
+  $('#total').textContent=Bs(tot);$('#count').textContent=cnt;const pc=$('#pvCount');if(pc)pc.textContent=cnt;save();
 }
 function openCart(o){$('#drawer').classList.toggle('on',o);$('#ov').classList.toggle('on',o)}
 document.addEventListener('click',e=>{
@@ -138,6 +141,134 @@ $('#checkout').onclick=()=>{
   window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(msg),'_blank');
 };
 renderCart();
+
+/* ============ VISTA DE PRODUCTO EN GRANDE (tipo Amazon) ============
+   Se abre al tocar un producto. La dirección queda como
+   tusitio.pages.dev/#producto-p1  (se puede compartir). */
+const DEF_DET=window.KK_DETALLES||['Impreso en 3D, capa por capa','Pago y entrega: se coordinan por WhatsApp'];
+let pvCur=null,pvFromClick=false,pvQty=1;
+const pv=$('#pview');
+function openProduct(id){
+  if(!ALL[id])return;
+  if(CFG.abrirProductoEnNuevaPestana){window.open(location.pathname+'#producto-'+id,'_blank');return}
+  pvFromClick=true;location.hash='producto-'+id;
+}
+function pvSlideGone(img){
+  const sl=img.closest('.pv-slide');if(sl)sl.remove();pvThumbs();
+}
+function pvThumbs(){
+  const box=$('#pvThumbs'),track=$('#pvTrack');if(!box||!track)return;
+  const slides=[...track.querySelectorAll('.pv-slide')].filter(s=>!s.classList.contains('wait')||s.querySelector('.foto.ok'));
+  track.querySelectorAll('.pv-slide.wait').forEach(s=>{if(s.querySelector('.foto.ok'))s.classList.remove('wait')});
+  const vis=[...track.querySelectorAll('.pv-slide:not(.wait)')];
+  box.innerHTML=vis.length>1?vis.map((s,i)=>{const im=s.querySelector('.foto.ok');
+    return `<button type="button" class="pv-thumb${i===0?' on':''}" data-i="${i}" aria-label="Foto ${i+1}">${im?`<img src="${im.currentSrc||im.src}" alt="">`:`<span>${i+1}</span>`}</button>`}).join(''):'';
+  $('#pvCounter').textContent=vis.length>1?`1 / ${vis.length}`:'';
+  $('#pvPrev').hidden=$('#pvNext').hidden=vis.length<2;
+}
+function pvGo(i){
+  const vis=[...$('#pvTrack').querySelectorAll('.pv-slide:not(.wait)')];if(!vis.length)return;
+  i=(i+vis.length)%vis.length;$('#pvTrack').scrollTo({left:vis[i].offsetLeft,behavior:'smooth'});
+}
+function pvRender(it){
+  const det=(Array.isArray(it.det)&&it.det.length)?it.det:DEF_DET;
+  const save=it.old?it.old-it.price:0;
+  const tag=it.pct?`Oferta de la semana · -${it.pct}%`:(it.cat==='Navidad'?'Edición navideña':it.cat);
+  const extras=[2,3,4,5].map(k=>`<div class="pv-slide wait"><span class="foto-box"><img class="foto xtra" src="fotos/foto${esc(it.foto)}-${k}.jpg" data-n="${esc(it.foto)}-${k}" data-i="0" alt="${esc(it.n)} (foto ${k})"></span></div>`).join('');
+  const rel=Object.values(ALL).filter(x=>x.id!==it.id&&x.cat===it.cat).concat(Object.values(ALL).filter(x=>x.id!==it.id&&x.cat!==it.cat)).slice(0,4);
+  pvQty=1;
+  $('#pvBody').innerHTML=`
+  <div class="pv-grid">
+    <div class="pv-gallery">
+      <div class="pv-stage">
+        <div class="pv-track" id="pvTrack"><div class="pv-slide">${foto(it.foto,it.n)}</div>${extras}</div>
+        <button type="button" class="pv-arrow prev" id="pvPrev" aria-label="Foto anterior" hidden>‹</button>
+        <button type="button" class="pv-arrow next" id="pvNext" aria-label="Foto siguiente" hidden>›</button>
+        <span class="pv-counter" id="pvCounter"></span>
+        ${it.pct?`<span class="burst pv-burst">-${it.pct}%</span>`:''}
+      </div>
+      <div class="pv-thumbs" id="pvThumbs"></div>
+      <p class="pv-hint">Toca la foto para verla en pantalla completa</p>
+    </div>
+    <div class="pv-info">
+      <span class="pv-tag ${it.cat==='Navidad'?'xm':''}">${esc(tag)}</span>
+      <h1 class="pv-name" id="pvName">${esc(it.n)}</h1>
+      <div class="pv-prices">${it.old?`<s>${Bs(it.old)}</s>`:''}<b>${Bs(it.price)}</b>${save?`<span class="pv-save">Ahorras ${Bs(save)}</span>`:''}</div>
+      ${it.d?`<p class="pv-desc">${esc(it.d)}</p>`:''}
+      <div class="pv-buy">
+        <div class="pv-qty" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><span id="pvQty">1</span><button type="button" data-q="1" aria-label="Más">+</button></div>
+        <button type="button" class="btn dark pv-add" id="pvAdd">Añadir al carrito</button>
+      </div>
+      <button type="button" class="btn yel pv-wa" id="pvWa">Pedir por WhatsApp</button>
+      <div class="pv-det"><h2>Detalles</h2><ul>${det.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <p class="pv-note">¿Lo quieres en otro color, tamaño o con un nombre? <a href="#personaliza" id="pvCustom">Pide una cotización</a>.</p>
+    </div>
+  </div>
+  ${rel.length?`<div class="pv-related"><h2>También te puede gustar</h2><div class="pv-rel">${rel.map(r=>`
+    <article class="pv-rcard" data-pid="${esc(r.id)}" tabindex="0" role="link" aria-label="Ver ${esc(r.n)}">
+      <div class="pv-rimg">${foto(r.foto,r.n)}</div><h3>${esc(r.n)}</h3><span>${Bs(r.price)}</span></article>`).join('')}</div></div>`:''}`;
+  pvThumbs();
+  const track=$('#pvTrack');
+  track.addEventListener('scroll',()=>{const vis=[...track.querySelectorAll('.pv-slide:not(.wait)')];
+    const i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+    document.querySelectorAll('.pv-thumb').forEach((t,k)=>t.classList.toggle('on',k===i));
+    if(vis.length>1)$('#pvCounter').textContent=`${Math.min(i+1,vis.length)} / ${vis.length}`;},{passive:true});
+}
+function pvShow(it){
+  pvCur=it;pvRender(it);
+  document.title=`${it.n} · KEKOSITA`;
+  pv.hidden=false;pv.scrollTop=0;document.body.classList.add('pv-open');
+  requestAnimationFrame(()=>pv.classList.add('on'));
+  setTimeout(()=>$('#pvBack').focus({preventScroll:true}),50);
+}
+function pvHide(){
+  if(pv.hidden)return;
+  pv.classList.remove('on');document.body.classList.remove('pv-open');
+  document.title=PV_TITLE;pvCur=null;
+  setTimeout(()=>{if(!pvCur)pv.hidden=true},250);
+}
+const PV_TITLE=document.title;
+function pvRoute(){
+  const m=location.hash.match(/^#producto-(.+)$/);
+  if(m&&ALL[decodeURIComponent(m[1])])pvShow(ALL[decodeURIComponent(m[1])]);else pvHide();
+}
+function pvClose(){
+  if(pvFromClick){pvFromClick=false;history.back()}
+  else{history.replaceState(null,'',location.pathname+location.search);pvHide()}
+}
+window.addEventListener('hashchange',pvRoute);
+// abrir al tocar una tarjeta (no cuando se toca un botón)
+document.addEventListener('click',e=>{
+  if(e.target.closest('button,a'))return;
+  const c=e.target.closest('[data-pid]');if(c)openProduct(c.dataset.pid);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-pid]'))openProduct(e.target.dataset.pid);
+  if(e.key==='Escape'){if(!$('#pvLight').hidden)$('#pvLight').hidden=true;else if(!pv.hidden&&!$('#drawer').classList.contains('on'))pvClose()}
+  if(!pv.hidden&&$('#pvLight').hidden){if(e.key==='ArrowRight')pvGo(curSlide()+1);if(e.key==='ArrowLeft')pvGo(curSlide()-1)}
+});
+function curSlide(){const t=$('#pvTrack');return t?Math.round(t.scrollLeft/Math.max(1,t.clientWidth)):0}
+$('#pvBack').addEventListener('click',pvClose);
+$('#pvCart').addEventListener('click',()=>openCart(true));
+pv.addEventListener('click',e=>{
+  if(e.target.closest('#pvPrev'))return pvGo(curSlide()-1);
+  if(e.target.closest('#pvNext'))return pvGo(curSlide()+1);
+  const th=e.target.closest('.pv-thumb');if(th)return pvGo(+th.dataset.i);
+  const q=e.target.closest('[data-q]');if(q){pvQty=Math.min(99,Math.max(1,pvQty+(+q.dataset.q)));$('#pvQty').textContent=pvQty;return}
+  if(e.target.closest('#pvAdd')&&pvCur){
+    cart[pvCur.id]=(cart[pvCur.id]||0)+pvQty;renderCart();if(window.kekositaChinChin)window.kekositaChinChin();
+    toast(`Añadido: ${pvQty} x ${pvCur.n}`);const b=$('#pvAdd');b.classList.add('done');b.textContent='¡Añadido!';
+    setTimeout(()=>{b.classList.remove('done');b.textContent='Añadir al carrito'},1300);return}
+  if(e.target.closest('#pvWa')&&pvCur){
+    const msg=`Hola KEKOSITA, me interesa este producto:\n• ${pvQty} x ${pvCur.n} — ${Bs(pvCur.price*pvQty)}\n¿Está disponible?`;
+    window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(msg),'_blank');return}
+  if(e.target.closest('#pvCustom')){e.preventDefault();pvFromClick=false;history.replaceState(null,'',location.pathname);pvHide();
+    if(pvCur)$('#pobj').value='Otro';setTimeout(()=>$('#personaliza').scrollIntoView({behavior:'smooth'}),60);return}
+  const sl=e.target.closest('.pv-slide');
+  if(sl){const im=sl.querySelector('.foto.ok');if(im){$('#pvLightImg').src=im.currentSrc||im.src;$('#pvLightImg').alt=im.alt;$('#pvLight').hidden=false}}
+});
+$('#pvLight').addEventListener('click',()=>{$('#pvLight').hidden=true});
+pvRoute();
 
 /* ============ NAV ============ */
 $('#burger').onclick=()=>$('#links').classList.toggle('open');
