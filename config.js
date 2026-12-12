@@ -21,6 +21,11 @@ window.KEKOSITA_CONFIG = {
   // Sección navideña: true = se muestra, false = se oculta (fuera de temporada).
   mostrarNavidad: true,
 
+  // Al tocar un producto se abre en grande con sus fotos y detalles.
+  // false = se abre en la misma pestaña (recomendado en celular)
+  // true  = se abre en una pestaña nueva
+  abrirProductoEnNuevaPestana: false,
+
   // Sonido de caja registradora al añadir al carrito: true = sí, false = no.
   sonidoCarrito: true,
   // Volumen del sonido, de 0 (silencio) a 1 (máximo).
