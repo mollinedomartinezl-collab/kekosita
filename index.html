@@ -220,6 +220,20 @@
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>
 </a>
 
+<!-- VISTA DE PRODUCTO EN GRANDE (se abre al tocar un producto) -->
+<section class="pview" id="pview" hidden role="dialog" aria-modal="true" aria-labelledby="pvName">
+  <div class="pv-bar">
+    <button type="button" class="pv-back" id="pvBack">‹ Volver</button>
+    <span class="brand pv-brand">KEKOS<i>I</i>TA</span>
+    <button type="button" class="cart-btn" id="pvCart" aria-label="Abrir carrito">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span>Carrito</span> <b id="pvCount">0</b>
+    </button>
+  </div>
+  <div class="pv-wrap" id="pvBody"></div>
+</section>
+<div class="pv-light" id="pvLight" hidden><img id="pvLightImg" alt=""><span>Toca para cerrar</span></div>
+
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" aria-label="Carrito">
   <div class="dh"><h3>Tu carrito</h3><button id="closeCart" aria-label="Cerrar" style="font-size:1.8rem">×</button></div>
