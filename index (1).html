@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c9bcf7">
+<title>KEKOSITA — No necesitas otra, pero quieres otra.</title>
+<meta name="description" content="KEKOSITA: objetos decorativos, figuras, organizadores y recuerdos personalizados, fabricados capa por capa. Propuesta visual de marca (demo).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat+Brush&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Definiciones SVG compartidas (degradados de PLA, líneas de capa, brillos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-yel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ffc4"/><stop offset=".5" stop-color="#e3f56b"/><stop offset="1" stop-color="#a5bf1f"/></linearGradient>
+    <linearGradient id="g-org" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f0c8"/><stop offset=".5" stop-color="#2bc97a"/><stop offset="1" stop-color="#138a4f"/></linearGradient>
+    <linearGradient id="g-pnk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8f5d6"/><stop offset=".5" stop-color="#c9bcf7"/><stop offset="1" stop-color="#078a55"/></linearGradient>
+    <linearGradient id="g-pur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde4e8"/><stop offset=".5" stop-color="#f8c7cd"/><stop offset="1" stop-color="#d9737f"/></linearGradient>
+    <linearGradient id="g-nvy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3b3ff"/><stop offset=".5" stop-color="#5050e6"/><stop offset="1" stop-color="#2a2aa8"/></linearGradient>
+    <linearGradient id="g-crm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f6ecdc"/><stop offset="1" stop-color="#c8b596"/></linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfae"/><stop offset=".5" stop-color="#c9a45c"/><stop offset="1" stop-color="#8f6f2f"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="layers" width="4" height="3.4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="rgba(30,43,42,.18)"/></pattern>
+    <filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand">KEKOS<i>I</i>TA</a>
+    <nav class="links" id="links">
+      <a href="#inicio">Inicio</a>
+      <a href="#bajo-en-calorias">Bajo en calorías</a>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#recuerdos">Recuerdos</a>
+      <a href="#personaliza">Personaliza</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="openCart" aria-label="Abrir carrito">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span>Carrito</span> <b id="count">0</b>
+      </button>
+      <button class="burger" id="burger" aria-label="Menú"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="stk s1" id="st1"></div><div class="stk s2" id="st2"></div><div class="stk s3" id="st3"></div><div class="stk s4" id="st4"></div>
+  <div class="wrap">
+    <div class="stage">
+      <div class="logo3d" id="logo" role="img" aria-label="KEKOSITA, logotipo impreso en 3D con la última A todavía en construcción">
+        <div class="word" id="word"></div>
+      </div>
+    </div>
+    <div class="hud">
+      <span>Boquilla <i id="hN">215 °C</i></span>
+      <span>Cama <i>60 °C</i></span>
+      <span>Capa <i id="hL">0 / 360</i></span>
+      <span>PLA amarillo <i>0.2 mm</i></span>
+    </div>
+    <div class="hbar"><i id="hB"></i></div>
+    <p class="slogan" id="slogan" aria-label="No necesitas otra, pero quieres otra."><span id="slA"></span><span class="hl" id="slB"></span><i class="cur"></i></p>
+    <p class="sub">Objetos decorativos, figuras, organizadores y recuerdos con carácter. Diseñados con ojo de estudio, fabricados capa por capa.</p>
+    <div class="cta">
+      <a href="#tienda" class="btn yel">Explorar la tienda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#bajo-en-calorias" class="btn line">Ver bajo en calorías</a>
+    </div>
+  </div>
+</section>
+
+<!-- Cinta de filamento + sello -->
+<div class="ribbon rib1" id="rib1" aria-hidden="true">
+  <div class="rbadge">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#fffdf7"/><defs><path id="bp" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/></defs>
+      <g class="rot"><text font-family="Manrope,sans-serif" font-weight="800" font-size="11.2" letter-spacing="1.4" fill="#d21cbd"><textPath href="#bp">TU ANTOJO · ES KEKOSITA · TU ANTOJO · ES KEKOSITA ·</textPath></text></g>
+      <path d="M60 74C44 64 40 54 46 48C51 43 58 46 60 51C62 46 69 43 74 48C80 54 76 64 60 74Z" fill="#c9bcf7"/></svg>
+  </div>
+</div>
+
+<!-- BAJO EN CALORIAS -->
+<section class="bec" id="bajo-en-calorias">
+  <div id="stars"></div>
+  <div class="wrap">
+    <div class="bec-head">
+      <div class="reveal">
+        <span class="pill-tag y">Los descuentos de la semana</span>
+        <h2>Bajo en<br>calorías</h2>
+        <p class="slg">“Objetos que no engordan, <b>pero sí decoran a bajo precio.</b>”</p>
+        <div class="meter"><span>Nivel de antojo</span><div><i></i></div><span>97%</span></div>
+        <span class="demo-note">Precios y descuentos de ejemplo · demostración</span>
+      </div>
+      <div class="nutri reveal">
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="#e3f56b" stroke="#fff" stroke-width="3"/>
+          <defs><path id="cp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <text font-family="Manrope,sans-serif" font-weight="800" font-size="11" letter-spacing="1.6" fill="#22383a"><textPath href="#cp">0 CALORÍAS · SIN CULPA · 100% ANTOJO ·</textPath></text>
+          <text x="60" y="74" text-anchor="middle" font-family="Bagel Fat One,sans-serif" font-size="38" fill="#d21cbd">0</text>
+        </svg>
+        <h4>Datos de antojo</h4>
+        <div class="row"><span>Porción</span><b>1 objeto decorativo</b></div>
+        <div class="big"><b>Calorías</b><em>0</em></div>
+        <div class="row"><span><b>Estilo</b></span><b>100%</b></div>
+        <div class="row"><span><b>Antojo</b></span><b>120%</b></div>
+        <div class="row"><span><b>Capas</b></span><b>100%</b></div>
+        <div class="row"><span><b>Culpa</b></span><b>0%</b></div>
+        <small>* Valores humorísticos. Los objetos KEKOSITA no se comen: se miran, se regalan y se quedan.</small>
+      </div>
+    </div>
+    <div class="deals" id="deals"></div>
+    <div class="bec-cta"><button class="btn yel" id="allDeals">Ver todas las ofertas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+<div class="ribbon rib2" id="rib2" aria-hidden="true"></div>
+
+<!-- COLECCIONES -->
+<section class="pad" id="colecciones" style="padding-top:5rem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="pill-tag">colecciones</span><h2 class="title">Un poco de todo,<br><em>mucho de ti.</em></h2></div>
+      <p>Seis universos para decorar, organizar, regalar y recordar. Elige uno y empieza a antojarte.</p>
+    </div>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="pad" id="tienda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="pill-tag">destacados</span><h2 class="title">Los que <em>todos</em> quieren.</h2></div>
+      <p>Productos de demostración. Las imágenes son ilustraciones de referencia, no fotografías reales de nuestros productos.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- RECUERDOS -->
+<section class="pad rec" id="recuerdos">
+  <div id="stars2"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="pill-tag" style="background:rgba(34,56,58,.12);color:var(--night2)">recuerdos personalizados</span><h2 class="title">Momentos que <em>se quedan</em><br>en la repisa.</h2></div>
+      <p>Para bodas, cumpleaños, bautizos, baby showers y cualquier evento que merezca ser recordado con detalle.</p>
+    </div>
+    <div class="arches" id="arches"></div>
+  </div>
+</section>
+
+<!-- PERSONALIZA -->
+<section class="pad pers" id="personaliza" style="margin-top:14px">
+  <div class="wrap pgrid">
+    <div class="reveal">
+      <span class="pill-tag y">personaliza tu producto</span>
+      <h2 class="title">Cuéntanos tu idea,<br><em>nosotras la imprimimos.</em></h2>
+      <p class="lead">Nombres, fechas, colores, formas. Diseña tu pieza, mira la vista previa y envíanos tu solicitud por WhatsApp.</p>
+      <form id="pform">
+        <div class="two">
+          <div class="fld"><label for="pname">Nombre o texto</label><input id="pname" maxlength="22" value="Ana & Leo" autocomplete="off"></div>
+          <div class="fld"><label for="pobj">Objeto</label><select id="pobj"><option>Placa decorativa</option><option>Llavero</option><option>Figura</option><option>Organizador</option><option>Topper o recuerdo de evento</option><option>Otro</option></select></div>
+        </div>
+        <div class="two">
+          <div class="fld"><label for="pevt">Ocasión</label><select id="pevt"><option>Sin ocasión especial</option><option>Boda</option><option>Cumpleaños</option><option>Bautizo</option><option>Baby shower</option><option>Evento especial</option></select></div>
+          <div class="fld"><label for="pqty">Cantidad</label><input id="pqty" type="number" min="1" value="1"></div>
+        </div>
+        <div class="fld"><label>Color de filamento</label><div class="sw" id="sw"></div></div>
+        <div class="fld"><label for="pmsg">Detalles</label><textarea id="pmsg" rows="3" placeholder="Fecha, tamaño aproximado, referencias…"></textarea></div>
+        <button class="btn yel" type="submit" style="justify-self:start">Solicitar por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+    <div class="preview reveal">
+      <div class="plq" id="plq"><span id="ptext">Ana &amp; Leo</span></div>
+      <div class="pnote">Vista previa ilustrativa · PLA 0.2 mm</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="brand">KEKOSITA</div><p style="margin-top:.8rem;max-width:300px">No necesitas otra, pero quieres otra. Objetos decorativos y creativos, fabricados capa por capa.</p></div>
+      <div><h5>Tienda</h5><ul><li><a href="#bajo-en-calorias">Bajo en calorías</a></li><li><a href="#colecciones">Colecciones</a></li><li><a href="#tienda">Destacados</a></li><li><a href="#recuerdos">Recuerdos</a></li></ul></div>
+      <div><h5>Contacto</h5><ul><li><a href="https://wa.me/59167321548" target="_blank" rel="noopener">WhatsApp: +591 67321548</a></li><li>hola@tudominio.com</li><li>Atención: lun–sáb</li><li><a href="#personaliza">Pedidos personalizados</a></li></ul></div>
+      <div><h5>Redes</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li><li><a href="https://wa.me/59167321548" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© KEKOSITA · Propuesta visual de marca (demo)</span><span>Productos, precios y descuentos son ejemplos. Imágenes ilustrativas de referencia, no fotografías reales.</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/59167321548?text=Hola%20KEKOSITA%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>
+</a>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <div class="dh"><h3>Tu carrito</h3><button id="closeCart" aria-label="Cerrar" style="font-size:1.8rem">×</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df"><div class="tot"><span>Total</span><span id="total">Bs 0</span></div><button class="btn dark" id="checkout">Enviar pedido por WhatsApp</button><small>Carrito de demostración · no se realiza ningún cobro</small></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="sonido.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
